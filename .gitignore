@@ -1,0 +1,44 @@
+# Environments
+.env
+.env.*
+!.env.example
+
+# Firebase Keys
+firebase-service-account.json
+*firebase-adminsdk*.json
+*service-account*.json
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Node Dependencies
+node_modules/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Old Archives, Backups & Scratch Files
+frontend_react_archive/
+frontend_showcase/
+frontend_stark_backup/
+FUTURE_IDEAS.md
+diff.txt
+diff_utf8.txt
+orig_app.js
+orig_app.txt
+stitch_output.html

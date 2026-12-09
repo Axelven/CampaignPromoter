@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCast Pro | Campaign Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles/style.css?v=9" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="layout-wrapper figma-layout">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="figma-topbar">
+      <div class="logo">
+        <div class="logo-hexagon">A</div>
+        <span class="logo-text">AUTOCAST</span>
+        <span class="logo-badge">PRO</span>
+      </div>
+
+      <nav class="top-nav">
+        <a href="#" class="nav-item active" id="nav-dashboard">DASHBOARD</a>
+        <a href="#" class="nav-item" id="nav-lots">LOTS</a>
+        <a href="#" class="nav-item" id="nav-campaigns">CAMPAIGNS</a>
+        <a href="#" class="nav-item" id="nav-media">MEDIA</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="live-sync">
+          <div class="ping-dot"></div>
+          <span>LIVE SYNC</span>
+        </div>
+        <div class="profile-menu-container" style="position: relative;">
+          <div class="avatar-circle" id="profile-avatar" style="cursor: pointer;">JR</div>
+          <div class="profile-dropdown hidden" id="profile-dropdown">
+            <button class="dropdown-item" id="btn-sign-out">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <main class="page-content view-container active" id="view-dashboard">
+
+      <!-- KPI GRID -->
+      <div class="figma-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header flex-between">
+            <span class="monospaced text-muted">TOTAL VIEWS</span>
+            <span id="kpi-views-pct" class="text-success text-xs font-medium">+0.0%</span>
+          </div>
+          <div class="kpi-value text-accent" id="kpi-views">0</div>
+          <div class="kpi-footer text-muted">Across all active campaigns</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header flex-between">
+            <span class="monospaced text-muted">TOTAL LIKES</span>
+            <span id="kpi-likes-pct" class="text-success text-xs font-medium">+0.0%</span>
+          </div>
+          <div class="kpi-value" id="kpi-likes">0</div>
+          <div class="kpi-footer text-muted">Organic and boosted engagement</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header flex-between">
+            <span class="monospaced text-muted">TOTAL REPLIES</span>
+            <span id="kpi-replies-pct" class="text-success text-xs font-medium">+0.0%</span>
+          </div>
+          <div class="kpi-value" id="kpi-replies">0</div>
+          <div class="kpi-footer text-muted">Direct audience interactions</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header flex-between">
+            <span class="monospaced text-muted">TOTAL SHARES</span>
+            <span id="kpi-shares-pct" class="text-success text-xs font-medium">+0.0%</span>
+          </div>
+          <div class="kpi-value" id="kpi-shares">0</div>
+          <div class="kpi-footer text-muted">Earned media distribution</div>
+        </div>
+      </div>
+
+      <!-- MIDDLE ROW: CHART & ACTIVITY -->
+      <div class="figma-middle-row">
+        <!-- CHART PANEL -->
+        <div class="chart-panel">
+          <div class="chart-header flex-between">
+            <span class="monospaced text-muted">TOTAL AMOUNT OF TRACTIONS &mdash; 30 DAY</span>
+            <span class="text-accent text-xs font-medium monospaced">LIVE</span>
+          </div>
+          <div class="chart-container">
+            <div style="position: relative; width: 100%; height: 100%;">
+              <canvas id="tractionChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT ACTIVITY PANEL -->
+        <div class="activity-panel">
+          <div class="chart-header">
+            <span class="monospaced text-muted">RECENT ACTIVITY</span>
+          </div>
+          <div class="activity-list" id="activity-list">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- CAMPAIGNS OVERVIEW TABLE -->
+      <div class="figma-table-section">
+        <div class="table-header flex-between">
+          <span class="monospaced text-muted" style="letter-spacing: 1px;">CAMPAIGNS OVERVIEW</span>
+          <button class="primary-btn ghost-outline" id="btn-add-campaign">
+            + ADD CAMPAIGN
+          </button>
+        </div>
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Campaign Name</th>
+                <th>Total Traction</th>
+                <th>Posts</th>
+                <th>Next Post Scheduled</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="campaigns-stack">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- CAMPAIGNS VIEW (Form) -->
+    <main class="page-content view-container hidden" id="view-campaign-form">
+      <div class="campaigns-split-layout">
+        <!-- LEFT COLUMN: GENERATOR FORM -->
+        <div class="campaign-form-column">
+          <!-- Assignment Card -->
+          <div class="figma-card mb-6">
+            <div class="card-header pb-4 border-b">
+              <div class="flex-between">
+                <h2 class="font-medium text-lg">Lot 1 Assignment</h2>
+              </div>
+              <div class="text-sm monospaced text-muted mt-1">VIN: Pending &middot; Status: Configuration</div>
+            </div>
+
+            <div class="card-body pt-4">
+              <div class="form-row mb-6">
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Year</label>
+                  <input type="text" class="custom-input dark-input" id="cf-year" placeholder="2024" value="2024" />
+                </div>
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Make</label>
+                  <input type="text" class="custom-input dark-input" id="cf-make" placeholder="Porsche"
+                    value="Porsche" />
+                </div>
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Model</label>
+                  <input type="text" class="custom-input dark-input" id="cf-model" placeholder="911 Carrera"
+                    value="911" />
+                </div>
+              </div>
+
+              <div class="form-row mb-6">
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Target Audience & Strategy Notes</label>
+                  <textarea class="custom-input dark-input" id="cf-goals" style="min-height: 100px; resize: vertical;"
+                    placeholder="e.g. Emphasize low mileage, target sports car enthusiasts...">I want to sell this vehicle as soon as possible, please make the promotion description as catchy as possible so we can reel in a lot of customers.</textarea>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Upload Media assets</label>
+                  <div class="drag-drop-zone dark-zone" id="cf-drop-zone">
+                    <p class="text-muted text-sm">Drag & drop images here</p>
+                    <input type="file" id="cf-file-input" class="file-input-hidden" multiple
+                      accept="image/jpeg, image/png, image/webp" />
+                  </div>
+                  <div class="files-container mt-3 hidden" id="cf-files-container"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-start w-full" id="add-vehicle-wrapper">
+            <button class="secondary-btn"
+              style="background: transparent; color: var(--accent); border: 1px dashed var(--accent); font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; width: 100%; transition: all 0.2s;"
+              id="btn-add-vehicle-group" onclick="addVehicleGroup()"
+              onmouseover="this.style.background='rgba(232, 184, 49, 0.05)'"
+              onmouseout="this.style.background='transparent'">
+              + ADD ANOTHER VEHICLE
+            </button>
+          </div>
+
+          <!-- Strategy Card -->
+          <div class="figma-card">
+            <div class="card-header pb-4 border-b">
+              <h2 class="font-medium text-lg">Campaign Strategy</h2>
+              <div class="text-sm text-muted mt-1">Define how and when your posts should be published.</div>
+            </div>
+
+            <div class="card-body pt-4">
+              <div class="form-row mb-6">
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Campaign Group Name <span
+                      class="text-muted">(Optional)</span></label>
+                  <input type="text" class="custom-input dark-input" id="cf-name"
+                    placeholder="e.g., Summer Sales Event" />
+                </div>
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Campaign Type</label>
+                  <select class="custom-input dark-input" id="cf-type">
+                    <option value="auto_drip">Auto-Scheduling Drip</option>
+                    <option value="manual_drip">Manual Schedule</option>
+                    <option value="single">Single Blast</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="auto-drip-fields" class="form-row mb-6">
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Start Date</label>
+                  <input type="date" class="custom-input dark-input" id="cf-start-date" />
+                </div>
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">End Date</label>
+                  <input type="date" class="custom-input dark-input" id="cf-end-date" />
+                </div>
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Time of Day</label>
+                  <input type="time" class="custom-input dark-input" id="cf-time" value="10:00" />
+                </div>
+                <div class="input-group">
+                  <label class="text-sm font-medium mb-2">Frequency (Days)</label>
+                  <input type="number" class="custom-input dark-input" id="cf-frequency" value="3" />
+                </div>
+              </div>
+
+              <div id="manual-drip-fields" class="form-row mb-6 hidden" style="flex-direction: column; gap: 10px;">
+                <label class="text-sm font-medium mb-1">Select Dates & Times</label>
+                <div id="manual-dates-container" style="display: flex; flex-direction: column; gap: 10px;">
+                  <div class="manual-date-row" style="display: flex; gap: 10px; align-items: center;">
+                    <input type="date" class="custom-input dark-input manual-date" />
+                    <input type="time" class="custom-input dark-input manual-time" value="10:00" />
+                    <button type="button" class="btn-remove-date text-danger"
+                      style="background: none; border: none; cursor: pointer; display: none;">&times;</button>
+                  </div>
+                </div>
+                <button type="button" id="btn-add-manual-date" class="secondary-btn text-sm mt-2"
+                  style="background: transparent; color: var(--accent); border: 1px dashed var(--accent); padding: 0.5rem; border-radius: 4px; cursor: pointer; width: fit-content;">+
+                  Add Another Date</button>
+              </div>
+
+              <div class="form-actions mt-8 flex-end">
+                <button class="primary-btn"
+                  style="background: var(--accent); color: #000; border: none; font-weight: 600; padding: 0.75rem 2rem; border-radius: 4px; cursor: pointer;"
+                  id="btn-generate-campaign">
+                  GENERATE CAMPAIGN
+                </button>
+              </div>
+            </div>
+          </div>
+        </div><!-- END LEFT COLUMN -->
+
+        <!-- RIGHT COLUMN: CAMPAIGN LIST -->
+        <div class="campaign-list-column">
+          <div class="figma-card" style="height: 100%; display: flex; flex-direction: column;">
+            <div class="card-header pb-4 border-b">
+              <h2 class="font-medium text-lg">Existing Campaigns</h2>
+              <div class="text-sm text-muted mt-1">Select a campaign to edit its strategy.</div>
+            </div>
+
+            <div class="card-body pt-4 custom-scrollbar" id="campaign-side-list"
+              style="overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px;">
+              <!-- JS injected list items -->
+            </div>
+          </div>
+        </div><!-- END RIGHT COLUMN -->
+
+      </div>
+    </main>
+
+    <!-- MEDIA VIEW -->
+    <main class="page-content view-container hidden" id="view-media">
+      <div class="media-header flex-between mb-6">
+        <h2 class="font-medium text-lg">Campaign Media & Analytics</h2>
+        <span class="text-sm text-muted monospaced">All Active & Historic Campaigns</span>
+      </div>
+
+      <div id="media-accordion-container" class="media-accordion">
+        <!-- Injected via JS -->
+      </div>
+    </main>
+
+    <!-- PROGRESS MODAL -->
+    <div id="overlay-progress" class="overlay hidden">
+      <div id="action-modal" class="modal-card">
+        <div id="state-loading" class="modal-state text-center">
+          <div class="spinner lg mx-auto mb-4"></div>
+          <h2 id="progress-title" class="font-medium text-lg">AI is Generating Campaign...</h2>
+          <div class="progress-bar-container mt-4">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <p id="progress-text" class="text-muted text-sm mt-2 mb-4">0% Complete</p>
+        </div>
+
+        <div id="state-error" class="modal-state text-center hidden">
+          <div class="icon-circle error mx-auto mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </div>
+          <h2 class="font-medium text-lg mb-2">Error</h2>
+          <p id="error-message" class="text-muted text-sm mb-6">Something went wrong.</p>
+          <button class="primary-btn w-full"
+            onclick="document.getElementById('overlay-progress').classList.add('hidden')"
+            style="border: 1px solid var(--border-light); background: transparent; padding: 10px;">Dismiss</button>
+        </div>
+
+        <div id="state-success" class="modal-state text-center hidden">
+          <div class="icon-circle success mx-auto mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="font-medium text-lg mb-2" id="success-title">Success</h2>
+          <p id="success-message" class="text-muted text-sm mb-6">Action completed successfully.</p>
+          <button class="primary-btn w-full"
+            onclick="document.getElementById('overlay-progress').classList.add('hidden')"
+            style="border: 1px solid var(--border-light); background: transparent; padding: 10px;">Continue</button>
+        </div>
+      </div>
+    </div>
+    <!-- REVIEW MODAL -->
+    <div id="overlay-review" class="overlay hidden">
+      <div class="modal-card review-card figma-card lg-modal"
+        style="width: 800px; max-height: 90vh; display: flex; flex-direction: column;">
+        <div class="card-header pb-4 border-b flex-between">
+          <div>
+            <h2 class="font-medium text-lg">Review Campaign Strategy</h2>
+            <div class="text-sm text-muted mt-1">Make any necessary edits before publishing to your channels.</div>
+          </div>
+          <button class="icon-btn" id="btn-cancel-review"
+            style="color: var(--text-muted); background: transparent; border: none; cursor: pointer;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="card-body pt-4 custom-scrollbar" id="review-list" style="overflow-y: auto; flex: 1;">
+          <!-- JS injected review items -->
+        </div>
+
+        <div class="card-footer border-t" style="padding: 24px; display: flex; justify-content: flex-end; gap: 16px;">
+          <button class="ghost-btn text-muted" id="btn-cancel-review-bottom"
+            style="padding: 12px 24px; cursor: pointer; border: none; background: transparent;">Cancel</button>
+          <button class="primary-btn" id="btn-confirm-publish"
+            style="background: var(--accent); color: #000; border: none; font-weight: 600; padding: 12px 32px; cursor: pointer; border-radius: 4px;">PUBLISH
+            CAMPAIGN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/shared/common.js?v=11"></script>
+  <script src="/campaigns/app.js?v=40"></script>
+</body>
+
+</html>
